@@ -144,6 +144,53 @@ The engine remains separate from the Tic-Tac-Toe implementation, demonstrating a
 
 ---
 
+## Minimax Example
+
+Suppose `O` has just been set as the maximizing player and the board is:
+
+```text
+ O | O |  
+-----------
+ X | X |  
+-----------
+   |   |  
+```
+
+Square `2` is an immediate winning move because it completes the top row for `O`.
+
+```mermaid
+graph TD
+    R["Root: O to move"] --> A["Move 2: O wins"]
+    R --> B["Move 5: X can respond"]
+    R --> C["Other empty square"]
+    A --> T["Terminal utility: +1"]
+    B --> X["X plays strategically"]
+    X --> U["Utility: -1 or 0"]
+    C --> V["Utility: -1, 0, or +1"]
+```
+
+The engine calculates a position recursively with:
+
+\[
+V(s,d)=
+\begin{cases}
+U(s), & s\text{ is terminal}\\
+H(s), & d\geq D\\
+\max_{m}V(\text{apply}(s,m),d+1), & s\text{ is a maximizing node}\\
+\min_{m}V(\text{apply}(s,m),d+1), & s\text{ is a minimizing node}
+\end{cases}
+\]
+
+Here, `U(s) = +1` when `O` wins, `-1` when `X` wins, and `0` for a draw. The move at square `2` is therefore selected with utility `+1`:
+
+\[
+\text{best move}=\arg\max_m V(m)
+\]
+
+With a lower search depth, the engine uses `H(s)`, the heuristic score, instead of continuing to a terminal board.
+
+---
+
 ## Building a Windows Executable
 
 Install PyInstaller:
