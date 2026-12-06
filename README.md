@@ -171,21 +171,23 @@ graph TD
 
 The engine calculates a position recursively with:
 
-\[
-V(s,d)=
+$$
+V(s,d) =
 \begin{cases}
-U(s), & s\text{ is terminal}\\
-H(s), & d\geq D\\
-\max_{m}V(\text{apply}(s,m),d+1), & s\text{ is a maximizing node}\\
-\min_{m}V(\text{apply}(s,m),d+1), & s\text{ is a minimizing node}
+U(s), & \text{if } s \text{ is terminal} \\
+H(s), & \text{if } d \geq D \\
+\displaystyle\max_{m} V(\operatorname{apply}(s,m),d+1),
+& \text{if } s \text{ is a maximizing node} \\
+\displaystyle\min_{m} V(\operatorname{apply}(s,m),d+1),
+& \text{if } s \text{ is a minimizing node}
 \end{cases}
-\]
+$$
 
-Here, `U(s) = +1` when `O` wins, `-1` when `X` wins, and `0` for a draw. The move at square `2` is therefore selected with utility `+1`:
+Here, $U(s)=+1$ when `O` wins, $U(s)=-1$ when `X` wins, and $U(s)=0$ for a draw. The move at square `2` is therefore selected with utility $+1$:
 
-\[
-\text{best move}=\arg\max_m V(m)
-\]
+$$
+\text{best move} = \arg\max_{m} V(m)
+$$
 
 With a lower search depth, the engine uses `H(s)`, the heuristic score, instead of continuing to a terminal board.
 
